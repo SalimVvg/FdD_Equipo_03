@@ -68,7 +68,8 @@ Nuestro enfoque estará orientado a identificar las principales causas de esta c
 ---
 
 ## 📸 Fotografía del Equipo  
-<img width="1280" height="708" alt="WhatsApp Image 2026-12-02 at 3 07 15 PM" src="https://github.com/user-attachments/assets/6c3184db-4a4e-4ab7-8079-a3d4f8d33a82" />
+<img width="1151" height="596" alt="WhatsApp Image 2026-12-02 at 3 07 15 PM" src="https://github.com/user-attachments/assets/67f8c4dc-c348-481c-9f09-d0e103ea2dee" />
+
 
 
 ---
