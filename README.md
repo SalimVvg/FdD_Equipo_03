@@ -77,11 +77,15 @@ Nuestro enfoque estará orientado a identificar las principales causas de esta c
 
 | Foto | Nombre | Rol | Intereses |
 |------|--------|-----|-----------|
-| <img src="/Recursos/Imágenes/FARID.jpeg" width="90"/> | **Salim Farid Valera Vega** | Líder del equipo | Innovación social, sostenibilidad |
-| <img src="/Recursos/Imágenes/MANCHAY.png" width="90"/> | **Abner Manchay Pinto** | Responsable de investigación | Gestión ambiental, desarrollo comunitario |
+| <img width="960" height="1280" alt="farid" src="https://github.com/user-attachments/assets/f66a351f-6fd3-4f1c-8692-19569e9e08e5" />
+ | **Salim Farid Valera Vega** | Líder del equipo | Innovación social, sostenibilidad |
+| <img width="960" height="1280" alt="abner" src="https://github.com/user-attachments/assets/135ed346-ebdc-4dd3-9d0d-9600cfac5692" />
+ | **Abner Manchay Pinto** | Responsable de investigación | Gestión ambiental, desarrollo comunitario |
 | <img src="/Recursos/Imágenes/KIARA.jpeg" width="90"/> | **Kiara Koo Martinez** | Diseñador/a | Diseño de prototipos, creatividad aplicada |
-| <img src="/Recursos/Imágenes/ELZER.jpeg" width="90"/> | **Elzer Samaniego Chuin** | Encargado/a de documentación | Comunicación científica, redacción técnica |
-| <img src="/Recursos/Imágenes/JEREMY.jpeg" width="90"/> | **Jeremy Salvatierra Trujillo** | Programador/a - Modelador/a | Programación, análisis de datos, simulación |
+| <img width="960" height="1280" alt="Elzer" src="https://github.com/user-attachments/assets/767cc95b-014a-4c23-a958-508f4a47fa8a" />
+ | **Elzer Samaniego Chuin** | Encargado/a de documentación | Comunicación científica, redacción técnica |
+| <img width="960" height="1280" alt="jeremy" src="https://github.com/user-attachments/assets/f2445b34-2f6f-4abe-98ee-fd6be6e3ccfb" />
+ | **Jeremy Salvatierra Trujillo** | Programador/a - Modelador/a | Programación, análisis de datos, simulación |
 
 ---
 
