@@ -4,6 +4,6 @@ Diagrama de bloques del proyecto AquaGuard. Muestra la alimentación, los motore
 
 <div align="center">
 
-![Diagrama de bloques de AquaGuard](./Diagrama_De_Bloques_AquaGuard.jpg)
+![Diagrama de bloques de AquaGuard](./Diagrama_de_Bloques_AquaGuard.jpg)
 
 </div>
