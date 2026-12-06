@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1.0'>
+<title>AquaGuard - Monitoreo</title><style>
+:root{--bg:#0b132b;--card:#1c2541;--accent:#00b4d8;--ok:#2ec4b6;--warn:#e71d36;--txt:#f8f9fa;}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;}
+body{margin:0;background:var(--bg);color:var(--txt);padding:16px;display:flex;flex-direction:column;align-items:center;}
+.wrap{width:100%;max-width:640px;}
+header{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:14px 18px;border-radius:14px;margin-bottom:16px;border-left:5px solid var(--accent);}
+h1{margin:0;font-size:1.3rem;}
+.badge{background:var(--ok);color:#000;padding:5px 12px;border-radius:20px;font-weight:700;font-size:0.8rem;}
+.card{background:var(--card);border-radius:14px;padding:18px;margin-bottom:16px;}
+.stat-list{display:flex;flex-direction:column;gap:12px;margin-top:12px;}
+.stat{background:#0f1936;padding:16px;border-radius:12px;border:1px solid #2b3a67;display:flex;justify-content:space-between;align-items:center;}
+.stat-info small{display:block;color:#a8b2d1;font-size:0.8rem;margin-bottom:2px;}
+.stat-info span{font-size:0.85rem;color:#8d99ae;}
+.stat-val{font-size:1.45rem;font-weight:800;color:var(--accent);text-align:right;}
+.ir-alert{border-color:var(--warn)!important;background:#3a0d16!important;}
+.ir-alert .stat-val{color:#ff6b6b!important;}
+.btn-nav{display:block;width:100%;padding:18px;text-align:center;text-decoration:none;font-size:1.15rem;font-weight:800;border-radius:14px;background:var(--accent);color:#000;}
+</style></head><body><div class='wrap'>
+<header><div><h1>AquaGuard</h1><small style='color:#a8b2d1'>Panel Principal de Telemetria &middot; <span id='cli'>-</span> equipos en la red</small></div>
+<span class='badge' id='badge'>MODO AUTO</span></header>
+<div class='card'><strong style='font-size:1.05rem;'>Variables en Tiempo Real</strong><div class='stat-list'>
+<div class='stat'><div class='stat-info'><small>VARIABLE 1: CONSUMO DE ENERGIA (INA226)</small>
+<span id='valVolt'>0.00 V | 0.00 W</span>
+<span id='valWh' style='display:block;'>0.000 Wh acumulados</span></div><div class='stat-val' id='valCorr'>0.00 A</div></div>
+<div class='stat' id='boxIR'><div class='stat-info'><small>VARIABLE 2: SENSOR FOTOELECTRICO</small>
+<span>Estado de compuerta recolectora</span></div><div class='stat-val' id='valIR'>DESPEJADO</div></div>
+</div></div>
+<a href='/control' class='btn-nav'>Controlar Robot</a></div>
+<script>
+const badge=document.getElementById('badge');
+let busy=false;
+function actualizar(){
+  if(busy)return;
+  busy=true;
+  fetch('/datos').then(r=>r.json()).then(d=>{
+    document.getElementById('valCorr').textContent=d.i.toFixed(2)+' A';
+    document.getElementById('valVolt').textContent=d.ina?(d.v.toFixed(2)+' V | '+d.w.toFixed(2)+' W'):'INA226 SIN RESPUESTA (revisa SDA/SCL/3.3V)';
+    document.getElementById('valWh').textContent=d.wh.toFixed(3)+' Wh acumulados';
+    document.getElementById('cli').textContent=d.cli;
+    const box=document.getElementById('boxIR');
+    const txt=document.getElementById('valIR');
+    if(d.ir){txt.textContent='DETECTADO';box.classList.add('ir-alert');}
+    else{txt.textContent='DESPEJADO';box.classList.remove('ir-alert');}
+    badge.textContent='MODO AUTO';
+    badge.style.background='';
+  }).catch(()=>{
+    badge.textContent='SIN CONEXION';
+    badge.style.background='var(--warn)';
+  }).finally(()=>{busy=false;});
+}
+setInterval(actualizar,400);
+actualizar();
+</script></body></html>
